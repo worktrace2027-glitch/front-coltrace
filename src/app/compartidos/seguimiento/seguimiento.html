@@ -1,0 +1,20 @@
+<section id="documentos" class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 lg:grid-cols-2">
+  <div>
+    <h2 class="text-3xl font-extrabold text-ink">Los documentos viven junto al trabajo</h2>
+    <p class="mt-3 text-ct-700">Deja de buscar la última versión en el correo. Cada archivo queda ligado a su tarea y a su épica.</p>
+    <ul class="mt-6 space-y-3 text-sm text-ct-700">
+      @for (b of bullets; track b) {
+        <li class="flex gap-3"><app-icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-sage-500" />{{ b }}</li>
+      }
+    </ul>
+  </div>
+  <div class="space-y-3">
+    @for (d of docs; track d.name) {
+      <div class="lift flex items-center gap-4 rounded-2xl border border-ct-100 bg-white p-4">
+        <span class="grid h-11 w-11 place-items-center rounded-xl bg-ct-100 text-ct-600"><app-icon name="file" class="h-5 w-5" /></span>
+        <div class="flex-1"><p class="font-semibold">{{ d.name }}</p><p class="text-xs text-ct-500">{{ d.meta }}</p></div>
+        <span class="rounded-full px-3 py-1 text-xs font-semibold" [class]="d.tone">{{ d.status }}</span>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,34 @@
+<section id="funciones" class="mx-auto max-w-6xl px-5 py-20">
+  <div class="max-w-xl">
+    <h2 class="text-3xl font-extrabold text-ink">Todo lo que tu equipo necesita para dar seguimiento</h2>
+    <p class="mt-3 text-ct-700">Una sola plataforma para planear, ejecutar y dejar evidencia de cada avance.</p>
+  </div>
+  <div class="mt-10 grid gap-5 md:grid-cols-3">
+    <article appReveal class="lift rounded-2xl border border-ct-100 bg-white p-6 md:col-span-2">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
+        <div class="flex-1">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-ct-100 text-ct-600"><app-icon name="layers" class="h-6 w-6" /></span>
+          <h3 class="mt-4 text-lg font-bold">Épicas con avance real</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ct-700">Agrupa tareas bajo una épica y mira su porcentaje de avance, responsables y fechas sin armar reportes a mano.</p>
+        </div>
+        <div class="w-full space-y-3 sm:w-56">
+          <div>
+            <div class="mb-1 flex justify-between text-xs text-ct-600"><span>Portal de clientes</span><span>68 %</span></div>
+            <div class="h-2 rounded-full bg-ct-100"><div class="h-2 w-[68%] rounded-full bg-ct-400"></div></div>
+          </div>
+          <div>
+            <div class="mb-1 flex justify-between text-xs text-ct-600"><span>App móvil</span><span>35 %</span></div>
+            <div class="h-2 rounded-full bg-ct-100"><div class="h-2 w-[35%] rounded-full bg-sage-500"></div></div>
+          </div>
+        </div>
+      </div>
+    </article>
+    @for (f of items; track f.title; let i = $index) {
+      <article appReveal [delay]="(i + 1) * 90" class="lift rounded-2xl border border-ct-100 bg-white p-6">
+        <span class="grid h-11 w-11 place-items-center rounded-xl" [class]="f.tone"><app-icon [name]="f.icon" class="h-6 w-6" /></span>
+        <h3 class="mt-4 text-lg font-bold">{{ f.title }}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ct-700">{{ f.text }}</p>
+      </article>
+    }
+  </div>
+</section>

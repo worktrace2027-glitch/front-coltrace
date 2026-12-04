@@ -1,0 +1,27 @@
+<header class="fixed inset-x-0 top-0 z-50 border-b border-ct-100 bg-white/85 backdrop-blur transition-shadow" [class.shadow-md]="scrolled()">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+    <a href="#inicio" class="flex items-center gap-2 text-lg font-extrabold text-ink">
+      <span class="grid h-9 w-9 place-items-center rounded-xl bg-ct-500 text-white"><app-icon name="trace" class="h-5 w-5" /></span>ColTrace
+    </a>
+    <nav class="hidden items-center gap-8 text-sm font-medium text-ct-700 md:flex">
+      @for (l of links; track l.href) {
+        <a class="hover:text-ct-500" [href]="l.href">{{ l.label }}</a>
+      }
+    </nav>
+    <div class="hidden items-center gap-3 md:flex">
+      <a href="#" class="text-sm font-semibold text-ct-700 hover:text-ct-500">Ingresar</a>
+      <a href="#contacto" class="rounded-xl bg-ct-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-ct-600">Crear cuenta</a>
+    </div>
+    <button type="button" class="grid h-10 w-10 place-items-center rounded-lg text-ink md:hidden" aria-label="Abrir menú" (click)="open.set(!open())">
+      <app-icon name="menu" class="h-6 w-6" />
+    </button>
+  </div>
+  @if (open()) {
+    <div class="border-t border-ct-100 bg-white px-5 py-3 text-sm font-medium text-ct-700 md:hidden">
+      @for (l of links; track l.href) {
+        <a class="block py-2" [href]="l.href" (click)="open.set(false)">{{ l.label }}</a>
+      }
+      <a class="block py-2 font-semibold text-ct-500" href="#contacto" (click)="open.set(false)">Crear cuenta</a>
+    </div>
+  }
+</header>

@@ -1,0 +1,19 @@
+<section id="proceso" class="bg-mist py-20">
+  <div class="mx-auto max-w-6xl px-5">
+    <h2 class="max-w-xl text-3xl font-extrabold text-ink">De la idea a la entrega, en siete etapas</h2>
+    <p class="mt-3 max-w-xl text-ct-700">Cada trabajo avanza por las mismas etapas, así todos saben dónde está.</p>
+    <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-7">
+      @for (s of steps; track s.name; let i = $index) {
+        <li>
+          <button type="button" (click)="selected.set(i)"
+            class="w-full rounded-2xl border p-4 text-center transition"
+            [class]="selected() === i ? 'border-ct-400 bg-ct-50 shadow-md' : 'border-ct-100 bg-white hover:border-ct-300'">
+            <span class="mx-auto grid h-9 w-9 place-items-center rounded-full bg-ct-100 font-bold text-ct-600">{{ i + 1 }}</span>
+            <span class="mt-3 block text-sm font-bold">{{ s.name }}</span>
+          </button>
+        </li>
+      }
+    </ol>
+    <p class="mt-6 rounded-2xl bg-white p-5 text-ct-700 ring-1 ring-ct-100" aria-live="polite">{{ steps[selected()].text }}</p>
+  </div>
+</section>

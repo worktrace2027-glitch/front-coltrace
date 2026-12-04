@@ -1,0 +1,10 @@
+<section class="border-y border-ct-100 bg-white">
+  <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-10 md:grid-cols-4">
+    @for (s of items; track s.label) {
+      <div class="text-center">
+        <p class="text-3xl font-extrabold text-ct-500"><span [appCountUp]="s.to" [suffix]="s.suffix"></span></p>
+        <p class="text-sm text-ct-600">{{ s.label }}</p>
+      </div>
+    }
+  </div>
+</section>

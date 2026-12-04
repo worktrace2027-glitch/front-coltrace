@@ -1,0 +1,33 @@
+<section class="hero" id="inicio" style="margin-top: -100px;">
+  <div class="w">
+    <h1>Sigue el hilo de cada trabajo.</h1>
+    <p class="l">
+      De la épica a la entrega, WorkTrace une tareas, tiempo registrado e historial de estados en un
+      solo recorrido claro para tu equipo.
+    </p>
+    <div class="row">
+      <a class="btn" href="#probar">Crear mi primera épica</a>
+      <a class="btn alt" href="#producto">Conocer el producto</a>
+    </div>
+
+    <div class="trace" aria-label="Recorrido: idea, épica, tarea, tiempo y entrega">
+      <svg viewBox="0 0 900 190" role="img">
+        <path class="ghost" [attr.d]="ruta" />
+        <path class="path" pathLength="1" [attr.d]="ruta" />
+
+        @for (n of nodos; track n.texto) {
+          <g class="node" [style.animation-delay.s]="n.retraso">
+            <circle [attr.cx]="n.x" [attr.cy]="n.y" r="11" />
+            <text [attr.x]="n.x" [attr.y]="n.yTexto">{{ n.texto }}</text>
+          </g>
+        }
+
+        @if (punto()) {
+          <circle r="6" fill="#5b84c4">
+            <animateMotion dur="5s" begin="2.6s" repeatCount="indefinite" [attr.path]="ruta" />
+          </circle>
+        }
+      </svg>
+    </div>
+  </div>
+</section>
