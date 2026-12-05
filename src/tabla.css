@@ -1,0 +1,167 @@
+/* ===== Tabla ColTrace (ng-zorro) ===== */
+:root {
+  --ct-50: #eaf8fe;
+  --ct-100: #cdeffc;
+  --ct-400: #3bbcec;
+  --ct-500: #04a0dd;
+  --ct-600: #0381b5;
+  --ct-700: #05658f;
+  --ct-900: #0a3550;
+  --ct-border: #e1ebf2;
+  --ct-muted: #6b8294;
+  --txt-tabla: oklch(55.4% 0.046 257.417);
+  --border-tabla: oklch(86.9% 0.022 252.894)
+}
+
+/* ===== Título de la tarjeta ===== */
+.tabla-ct .tabla-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 22px;
+  background: #fff;
+}
+.tabla-ct .tabla-titulo h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--ct-600);
+}
+.tabla-ct .tabla-titulo p {
+  margin: 2px 0 0;
+  font-size: .8rem;
+  color: var(--ct-muted);
+}
+
+/* Botón del título */
+.tabla-ct .tabla-titulo .ant-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  background: linear-gradient(180deg, var(--ct-400), var(--ct-600));
+  border: 0;
+  box-shadow: 0 8px 18px -8px rgba(4, 160, 221, .6);
+  transition: transform .2s, box-shadow .2s;
+}
+.tabla-ct .tabla-titulo .ant-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px -8px rgba(4, 160, 221, .7);
+}
+
+/* Contenedor tipo tarjeta */
+.tabla-ct {
+  border: 1px solid var(--border-tabla);
+  border-radius: 16px;
+  padding: 20px; 
+  background-color: #FFF;
+  overflow: hidden;
+  margin: 10px auto;
+}
+.tabla-ct .ant-table { background: transparent; color: var(--txt-tabla); font-size: 14px; }
+
+/* Encabezado */
+.tabla-ct .ant-table-thead > tr > th {
+  background: linear-gradient(180deg, var(--ct-500), var(--ct-600));
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 14px 22px;
+  border-bottom: 0;
+}
+.tabla-ct .ant-table-thead > tr > th::before { display: none; }          /* quita las rayitas divisorias */
+.tabla-ct .ant-table-thead > tr > th:first-child { border-top-left-radius: 0; }
+.tabla-ct .ant-table-thead > tr > th.ant-table-column-has-sorters:hover,
+.tabla-ct .ant-table-thead > tr > th.ant-table-column-has-filters:hover { background: var(--ct-600); }
+
+/* Íconos de orden y filtro (se ven sobre fondo azul) */
+.tabla-ct .ant-table-column-sorter { color: rgba(255, 255, 255, .55); }
+.tabla-ct .ant-table-column-sorter-up.active,
+.tabla-ct .ant-table-column-sorter-down.active { color: #fff; }
+.tabla-ct .ant-table-filter-trigger { color: rgba(255, 255, 255, .8); border-radius: 6px; transition: .2s; }
+.tabla-ct .ant-table-filter-trigger:hover { background: rgba(255, 255, 255, .2); color: #fff; }
+.tabla-ct .ant-table-filter-trigger.active { background: rgba(255, 255, 255, .3); color: #fff; }
+
+/* Filas */
+.tabla-ct .ant-table-tbody > tr > td {
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--ct-border);
+  transition: background .15s;
+}
+.tabla-ct .ant-table-tbody > tr:last-child > td { border-bottom: 0; }
+.tabla-ct .ant-table-tbody > tr:hover > td { background: #d8ecff; }
+.tabla-ct .ant-table-tbody > tr:nth-child(even) > td { background: #eeefef; }
+.tabla-ct .ant-table-tbody > tr:nth-child(even):hover > td {  background: #d8ecff; }
+.tabla-ct .ant-table-placeholder .ant-table-cell { color: var(--ct-muted); padding: 40px; }
+
+/* Etiquetas de rol y estado */
+.tabla-ct .role {
+  display: inline-block; padding: 3px 10px; border-radius: 8px;
+  background: var(--ct-50); color: var(--ct-700); font-size: .75rem; font-weight: 600;
+}
+.tabla-ct .pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600;
+}
+.tabla-ct .pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.tabla-ct .pill.active   { background: #e3f7f1; color: #16a37f; }
+.tabla-ct .pill.pending  { background: #fdf3da; color: #b27d00; }
+.tabla-ct .pill.inactive { background: #fff0ef; color: #df604a; }
+
+/* Paginación */
+.tabla-ct .ant-table-pagination { margin: 0; padding: 14px 22px; border-top: 1px solid var(--ct-border); }
+.tabla-ct .ant-pagination-item { border-radius: 8px; }
+.tabla-ct .ant-pagination-item-active { background: var(--ct-500); border-color: var(--ct-500); }
+.tabla-ct .ant-pagination-item-active a { color: #fff; }
+.tabla-ct .ant-pagination-item:not(.ant-pagination-item-active):hover { border-color: var(--ct-500); }
+.tabla-ct .ant-pagination-item:not(.ant-pagination-item-active):hover a { color: var(--ct-600); }
+
+/* ===== Menú de filtro (overlay, fuera de la tabla) ===== */
+.ant-table-filter-dropdown.filtro-ct {
+  padding: 12px;
+  border: 1px solid var(--ct-border);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -14px rgba(10, 53, 80, .25);
+}
+.filtro-ct input { display: block; width: 210px; margin-bottom: 10px; border-radius: 10px; }
+.filtro-ct input:focus { border-color: var(--ct-500); box-shadow: 0 0 0 3px rgba(4, 160, 221, .15); }
+.filtro-ct .filtro-acciones { display: flex; gap: 8px; }
+.filtro-ct .ant-btn { border-radius: 8px; }
+.filtro-ct .ant-btn-primary { background: var(--ct-500); border-color: var(--ct-500); }
+.filtro-ct .ant-btn-primary:hover { background: var(--ct-600); border-color: var(--ct-600); }
+
+
+/* OPciones tablas*/
+.opciones-tabla{
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 0 5px;
+    border-radius: 5px;
+}
+
+.opciones-tabla:hover{
+  background-color: #f4f4f4;
+  cursor: pointer;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+}
+
+.botones-opciones-tabla{
+  cursor: pointer;
+}
+
+.botones-opciones-tabla:hover{
+  background-color: oklch(92.9% 0.013 255.508);
+}
+
+.html-opciones-tabla{
+   box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+
+}

@@ -31,4 +31,16 @@
       </article>
     }
   </div>
+  <hlm-accordion class="rounded-lg border">
+			@for (item of items2; track $index) {
+				<hlm-accordion-item class="border-b px-4 last:border-b-0">
+					<hlm-accordion-trigger>
+						{{ item.trigger }}
+					</hlm-accordion-trigger>
+					<hlm-accordion-content>{{ item.content }}</hlm-accordion-content>
+				</hlm-accordion-item>
+			}
+		</hlm-accordion>
+   
+  
 </section>

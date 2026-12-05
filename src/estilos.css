@@ -1,0 +1,157 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+
+@import "@spartan-ng/brain/hlm-tailwind-preset.css";
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+color-scheme: light;
+--blue:#4f7cc4;
+--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+--chart-1: oklch(0.646 0.222 41.116);
+--chart-2: oklch(0.6 0.118 184.704);
+--chart-3: oklch(0.398 0.07 227.392);
+--chart-4: oklch(0.828 0.189 84.429);
+--chart-5: oklch(0.769 0.188 70.08);
+--radius: 0.625rem;
+--background: oklch(1 0 0);
+--foreground: oklch(0.145 0 0);
+--card: oklch(1 0 0);
+--card-foreground: oklch(0.145 0 0);
+--popover: oklch(1 0 0);
+--popover-foreground: oklch(0.145 0 0);
+--primary: oklch(0.205 0 0);
+--primary-foreground: oklch(0.985 0 0);
+--secondary: oklch(0.97 0 0);
+--secondary-foreground: oklch(0.205 0 0);
+--muted: oklch(0.97 0 0);
+--muted-foreground: oklch(0.556 0 0);
+--accent: oklch(0.97 0 0);
+--accent-foreground: oklch(0.205 0 0);
+--destructive: oklch(0.577 0.245 27.325);
+--border: oklch(0.922 0 0);
+--input: oklch(0.922 0 0);
+--ring: oklch(0.708 0 0);
+--sidebar: oklch(0.985 0 0);
+--sidebar-foreground: oklch(0.145 0 0);
+--sidebar-primary: oklch(0.205 0 0);
+--sidebar-primary-foreground: oklch(0.985 0 0);
+--sidebar-accent: oklch(0.97 0 0);
+--sidebar-accent-foreground: oklch(0.205 0 0);
+--sidebar-border: oklch(0.922 0 0);
+--sidebar-ring: oklch(0.708 0 0);
+}
+
+:root.dark {
+color-scheme: dark;
+
+--chart-1: oklch(0.488 0.243 264.376);
+--chart-2: oklch(0.696 0.17 162.48);
+--chart-3: oklch(0.769 0.188 70.08);
+--chart-4: oklch(0.627 0.265 303.9);
+--chart-5: oklch(0.645 0.246 16.439);
+--background: oklch(0.145 0 0);
+--foreground: oklch(0.985 0 0);
+--card: oklch(0.205 0 0);
+--card-foreground: oklch(0.985 0 0);
+--popover: oklch(0.205 0 0);
+--popover-foreground: oklch(0.985 0 0);
+--primary: oklch(0.922 0 0);
+--primary-foreground: oklch(0.205 0 0);
+--secondary: oklch(0.269 0 0);
+--secondary-foreground: oklch(0.985 0 0);
+--muted: oklch(0.269 0 0);
+--muted-foreground: oklch(0.708 0 0);
+--accent: oklch(0.269 0 0);
+--accent-foreground: oklch(0.985 0 0);
+--destructive: oklch(0.704 0.191 22.216);
+--border: oklch(1 0 0 / 10%);
+--input: oklch(1 0 0 / 15%);
+--ring: oklch(0.556 0 0);
+--sidebar: oklch(0.205 0 0);
+--sidebar-foreground: oklch(0.985 0 0);
+--sidebar-primary: oklch(0.985 0 0);
+--sidebar-primary-foreground: oklch(0.205 0 0);
+--sidebar-accent: oklch(0.269 0 0);
+--sidebar-accent-foreground: oklch(0.985 0 0);
+--sidebar-border: oklch(1 0 0 / 10%);
+--sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+* {
+@apply border-border outline-ring/50;
+}
+body {
+@apply bg-background text-foreground;
+}
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@theme {
+  /* --color-mist: #f4f7fb;
+  --color-ink: #2f4260;
+  --color-ct-50: #f1f5fa;
+  --color-ct-100: #e3ebf5;
+  --color-ct-200: #cddbec;
+  --color-ct-300: #a7bfdc;
+  --color-ct-400: #7f9fc8;
+  --color-ct-500: #5f82b0;
+  --color-ct-600: #4a6892;
+  --color-ct-700: #3c5476;
+  --color-sage-100: #e4f1ec;
+  --color-sage-300: #b3d6c8;
+  --color-sage-500: #7fb5a0;
+  --color-sage-700: #4f8671; */
+  --color-mist: #f2f9fd;
+  --color-ink: #0b2a3c;
+
+  /* Escala de la marca (#04a0dd = ct-500) */
+  --color-ct-50: #eef9fe;
+  --color-ct-100: #d6f1fc;
+  --color-ct-200: #aee3f8;
+  --color-ct-300: #76d0f2;
+  --color-ct-400: #36b8e8;
+  --color-ct-500: #04a0dd;
+  --color-ct-600: #0382b5;
+  --color-ct-700: #04688f;
+  --color-ct-800: #07526f;
+  --color-ct-900: #0a3f57;
+
+  /* Acento aguamarina que armoniza con el azul */
+  --color-sage-100: #e0f7f4;
+  --color-sage-300: #8fe0d3;
+  --color-sage-500: #2cc0ad;
+  --color-sage-700: #0f8678;
+}
+
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 84px; }
+a:focus-visible, button:focus-visible { outline: 2px solid #5f82b0; outline-offset: 3px; border-radius: 8px; }
+
+.blob { filter: blur(70px); }
+.thread { transform-origin: top; animation: draw 1.6s 0.3s cubic-bezier(0.6, 0, 0.2, 1) both; }
+.pop { animation: pop 0.5s both; }
+.float { animation: float 6s ease-in-out infinite; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s, transform 0.6s; }
+.reveal.in { opacity: 1; transform: none; }
+.lift { transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
+.lift:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(60, 84, 118, 0.45); border-color: #a7bfdc; }
+
+@keyframes draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes pop { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@keyframes float { 50% { transform: translateY(-8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}

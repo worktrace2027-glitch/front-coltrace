@@ -25,7 +25,11 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/theme.less",
+              "src/styles.css",
+              "src/estilos.css",
+              "src/formulario.css",
+              "src/tabla.css"
             ]
           },
           "configurations": {

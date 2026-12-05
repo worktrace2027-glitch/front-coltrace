@@ -1,0 +1,38 @@
+<section id="funciones" class="mx-auto max-w-6xl px-5 py-20">
+
+  <div appReveal class="max-w-2xl">
+    <h2 class="text-3xl font-extrabold text-ink">Todo lo que necesita un equipo para saber dónde está su trabajo</h2>
+    <p class="mt-3 text-ct-700">Cuatro piezas que funcionan juntas, desde la idea inicial hasta el cierre de cada tarea.</p>
+  </div>
+
+  <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    @for (c of cards; track c.key; let i = $index) {
+      <div appReveal [delay]="i * 70">
+        <article class="h-full overflow-hidden rounded-2xl border border-ct-100 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-ct-300/40">
+          <div class="bg-ct-50 p-4">
+            <svg class="h-36 w-full" viewBox="0 0 240 150" role="img" [attr.aria-label]="c.label">
+              @switch (c.key) {
+                @case ('epicas') {
+                  <rect x="30" y="26" width="180" height="34" rx="9" fill="#4f7cc4" /><rect x="42" y="38" width="70" height="8" rx="4" fill="#dfe9f7" /><rect x="56" y="72" width="154" height="24" rx="8" fill="#fff" stroke="#c9d7ea" /><rect x="68" y="81" width="60" height="6" rx="3" fill="#9db7df" /><rect x="56" y="104" width="154" height="24" rx="8" fill="#fff" stroke="#c9d7ea" /><rect x="68" y="113" width="84" height="6" rx="3" fill="#c9d7ea" /><path d="M44 60v56M44 84h12M44 116h12" stroke="#9db7df" stroke-width="2" fill="none" />
+                }
+                @case ('cronometro') {
+                  <circle cx="120" cy="82" r="44" fill="#fff" stroke="#c9d7ea" stroke-width="3" /><path d="M120 82V54" stroke="#4f7cc4" stroke-width="4" stroke-linecap="round" /><path d="M120 82l18 10" stroke="#9db7df" stroke-width="4" stroke-linecap="round" /><rect x="108" y="22" width="24" height="9" rx="4" fill="#9db7df" /><path d="M120 31v7" stroke="#9db7df" stroke-width="3" /><circle cx="120" cy="82" r="5" fill="#4f7cc4" />
+                }
+                @case ('tablero') {
+                  <rect x="22" y="22" width="60" height="108" rx="10" fill="#fff" stroke="#c9d7ea" /><rect x="90" y="22" width="60" height="108" rx="10" fill="#fff" stroke="#c9d7ea" /><rect x="158" y="22" width="60" height="108" rx="10" fill="#fff" stroke="#c9d7ea" /><rect x="30" y="34" width="44" height="18" rx="5" fill="#dfe9f7" /><rect x="30" y="58" width="44" height="18" rx="5" fill="#dfe9f7" /><rect x="98" y="34" width="44" height="18" rx="5" fill="#4f7cc4" /><rect x="166" y="34" width="44" height="18" rx="5" fill="#9db7df" /><rect x="166" y="58" width="44" height="18" rx="5" fill="#9db7df" /><rect x="166" y="82" width="44" height="18" rx="5" fill="#9db7df" />
+                }
+                @case ('historial') {
+                  <path d="M60 24v104" stroke="#c9d7ea" stroke-width="3" /><circle cx="60" cy="34" r="9" fill="#4f7cc4" /><circle cx="60" cy="76" r="9" fill="#9db7df" /><circle cx="60" cy="118" r="9" fill="#c9d7ea" /><rect x="84" y="28" width="110" height="12" rx="6" fill="#dfe9f7" /><rect x="84" y="70" width="86" height="12" rx="6" fill="#dfe9f7" /><rect x="84" y="112" width="100" height="12" rx="6" fill="#dfe9f7" />
+                }
+              }
+            </svg>
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-bold text-ink">{{ c.title }}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ct-700">{{ c.text }}</p>
+          </div>
+        </article>
+      </div>
+    }
+  </div>
+</section>

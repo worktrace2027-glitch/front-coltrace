@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { Icon } from '../icon';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-horizontal',
-  imports: [Icon],
+  imports: [Icon, RouterLink],
   templateUrl: './horizontal.html',
   styleUrl: './horizontal.css',
   host: { class: 'block', '(window:scroll)': 'onScroll()' },

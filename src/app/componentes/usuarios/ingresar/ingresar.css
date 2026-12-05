@@ -1,0 +1,60 @@
+body { font-family: 'Inter', system-ui, sans-serif; }
+
+    /* Fondo suave con degradado */
+    .bg-hero {
+      background:
+        radial-gradient(60rem 40rem at 10% 0%, #cdeffc 0%, transparent 60%),
+        radial-gradient(50rem 40rem at 100% 100%, #dbe7f3 0%, transparent 55%),
+        #f5f9fc;
+    }
+
+    /* Blobs: formas orgánicas que cambian de forma (morphing) */
+    .blob {
+      position: absolute;
+      filter: blur(0.5px);
+      animation: morph 12s ease-in-out infinite, drift 18s ease-in-out infinite;
+    }
+    @keyframes morph {
+      0%,100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      50%     { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    }
+    @keyframes drift {
+      0%,100% { transform: translate(0,0) rotate(0deg); }
+      50%     { transform: translate(14px,-18px) rotate(8deg); }
+    }
+
+    /* Glassmorphism: tarjeta translúcida con desenfoque */
+    .glass {
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,.85);
+      box-shadow: 0 25px 60px -15px rgba(4,160,221,.25), 0 8px 24px -8px rgba(10,53,80,.12);
+    }
+
+    /* Animaciones de entrada */
+    .fade-up { opacity: 0; transform: translateY(18px); animation: fadeUp .8s ease forwards; }
+    .delay-1 { animation-delay: .15s; } .delay-2 { animation-delay: .3s; } .delay-3 { animation-delay: .45s; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    .float { animation: float 5s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    /* Saludo con la mano */
+    .wave { transform-origin: 318px 396px; animation: wave 2.4s ease-in-out infinite; }
+    @keyframes wave { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-10deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(4deg); } }
+
+    /* Campos */
+    .field {
+      width: 100%; border-radius: .85rem; border: 1px solid #d5e2ec; background: #fff;
+      padding: .5rem 1rem .5rem 2.8rem; color: #0a3550; outline: none; transition: all .2s;
+    }
+    .field:focus { border-color: #04a0dd; box-shadow: 0 0 0 4px rgba(4,160,221,.15); }
+    .btn-main {
+      background: linear-gradient(135deg, #04a0dd, #0381b5);
+      box-shadow: 0 10px 24px -8px rgba(4,160,221,.6);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -8px rgba(4,160,221,.7); }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; transform: none !important; } }

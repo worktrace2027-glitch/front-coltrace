@@ -1,0 +1,84 @@
+<div class="tabla-ct" style="width: 60%;">
+  <div class="tabla-titulo">
+    <div>
+      <h2>Usuarios</h2>
+      <p>Administra el acceso a la plataforma</p>
+    </div>
+    <button class="btn-aceptar" routerLink="/admin/usuarios/crear">
+       Nuevo usuario
+    </button>
+  </div>
+
+  <nz-table #tabla [nzData]="usuariosFiltrados" nzSize="middle" [nzScroll]="scroll"
+  [nzShowSizeChanger]="true"
+  [nzPageSizeOptions]="[5, 10, 20, 50]"
+  [(nzPageSize)]="filasPorPagina">
+    <thead>
+      <tr>
+        <th nzCustomFilter [nzSortFn]="ordenarNombre">
+          Nombre
+          <nz-filter-trigger [(nzVisible)]="menuVisible" [nzActive]="valorBusqueda.length > 0" [nzDropdownMenu]="menuNombre">
+            <nz-icon nzType="search" />
+          </nz-filter-trigger>
+        </th>
+        <th [nzFilters]="filtrosRol" [nzFilterFn]="filtrarRol">Rol</th>
+        <th [nzFilters]="filtrosEstado" [nzFilterFn]="filtrarEstado">Estado</th>
+        <th style="padding-left: 30px;"><nz-icon nzType="setting" nzTheme="outline" /></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (u of tabla.data; track u.id) {
+        <tr>
+          <td class="text-xs font-semibold">{{ u.nombre }}</td>
+          <td>{{ u.rol }}</td>
+          <td>
+            <span class="pill"
+            [class.active]="u.estado === 'Activo'"
+            [class.pending]="u.estado === 'Pendiente'"
+            [class.inactive]="u.estado === 'Inactivo'">{{ u.estado }}</span>
+          </td>
+          <td style="padding-left: 25px;">
+            <button [hlmMenubarTrigger]="more" class="opciones-tabla">
+               <nz-icon nzType="more" nzTheme="outline" />           
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </nz-table>
+</div>
+
+<nz-dropdown-menu #menuNombre="nzDropdownMenu">
+  <div class="ant-table-filter-dropdown filtro-ct">
+    <input nz-input type="text" placeholder="Buscar nombre" [(ngModel)]="valorBusqueda" (keydown.enter)="buscar()" />
+    <div class="filtro-acciones">
+      <button nz-button nzType="primary" nzSize="small" (click)="buscar()">Buscar</button>
+      <button nz-button nzSize="small" (click)="limpiar()">Limpiar</button>
+    </div>
+  </div>
+</nz-dropdown-menu>
+
+<ng-template #more >
+			<hlm-dropdown-menu sideOffset="2" class="html-opciones-tabla">
+				<hlm-dropdown-menu-group>
+					<button hlmDropdownMenuItem class="botones-opciones-tabla">
+						<ng-icon name="lucideSettings" />
+						Settings
+					</button>
+					<button hlmDropdownMenuItem class="botones-opciones-tabla">
+						<ng-icon name="lucideHelpCircle" />
+						Help
+					</button>
+				</hlm-dropdown-menu-group>
+				<hlm-dropdown-menu-separator />
+				<hlm-dropdown-menu-group>
+					<button hlmDropdownMenuItem variant="destructive" class="botones-opciones-tabla" (click)="eliminar()">
+						<ng-icon name="lucideTrash" />
+						Delete
+					</button>
+				</hlm-dropdown-menu-group>
+			</hlm-dropdown-menu>
+		</ng-template>
+
+
+ 
