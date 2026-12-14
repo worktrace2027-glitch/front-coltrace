@@ -1,0 +1,90 @@
+<div class="tabla-ct" style="width: 50%;">
+  <div class="tabla-titulo">
+    <div>
+      <h2>Grupos de trabajo</h2>
+      <p>Organiza los colaboradores/usuarios en grupos de trabajo.</p>
+      <p>Un usuario puede estar en más de un grupo de trabajo.</p>
+    </div>
+    <button class="btn-aceptar" routerLink="/admin/grupos-trabajo/crear-editar-grupo">
+       Nuevo grupo
+    </button>
+  </div>
+
+  <nz-table #tabla [nzData]="gruposFiltrados" nzSize="middle" [nzScroll]="scroll"
+  [nzShowSizeChanger]="true"
+  [nzPageSizeOptions]="[5, 10, 20, 50]"
+  [(nzPageSize)]="filasPorPagina">
+    <thead>
+      <tr>
+        <th nzCustomFilter [nzSortFn]="ordenarNombre">
+          Grupo de trabajo
+          <nz-filter-trigger [(nzVisible)]="menuVisible" [nzActive]="valorBusqueda.length > 0" [nzDropdownMenu]="menuNombre">
+            <nz-icon nzType="search" />
+          </nz-filter-trigger>
+        </th>
+        <th [nzFilters]="filtrosEstado" [nzFilterFn]="filtrarEstado">Estado</th>
+        <th style="padding-left: 30px;"><nz-icon nzType="setting" nzTheme="outline" /></th>
+      </tr>
+    </thead>
+    <tbody>
+        @for (u of tabla.data; track u.id) {
+            <tr>
+                <td class="text-xs font-semibold">{{ u.grupo }}</td>
+                <td>
+                    <span class="pill"
+                    [class.active]="u.activo === false"
+                    [class.inactive]="!!u.activo">{{ !u.activo ? 'Activo' : 'Inactivo' }}</span>
+                </td>
+                <td style="padding-left: 25px;">
+                    <button [hlmMenubarTrigger]="more" class="opciones-tabla" (click)="grupoSeleccionado.set(u)">
+                    <nz-icon nzType="more" nzTheme="outline" />           
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+  </nz-table>
+</div>
+
+<nz-dropdown-menu #menuNombre="nzDropdownMenu">
+  <div class="ant-table-filter-dropdown filtro-ct">
+    <input nz-input type="text" placeholder="Buscar nombre" [(ngModel)]="valorBusqueda" (keydown.enter)="buscar()" />
+    <div class="filtro-acciones">
+      <button nz-button nzType="primary" nzSize="small" (click)="buscar()">Buscar</button>
+      <button nz-button nzSize="small" (click)="limpiar()">Limpiar</button>
+    </div>
+  </div>
+</nz-dropdown-menu>
+
+<ng-template #more >
+  <hlm-dropdown-menu sideOffset="2" class="html-opciones-tabla">
+    <hlm-dropdown-menu-group>
+      @if(!grupoSeleccionado()?.activo){
+        <button hlmDropdownMenuItem class="botones-opciones-tabla" (click)="editar(grupoSeleccionado()!)">
+          <ng-icon name="lucideFilePen" />
+          Editar
+        </button>
+      }
+      
+      <button hlmDropdownMenuItem class="botones-opciones-tabla pill"
+        [class.text-active]="grupoSeleccionado()?.activo"
+        [class.text-inactive]="!grupoSeleccionado()?.activo"
+        (click)="estado(grupoSeleccionado()?.id!, grupoSeleccionado()?.activo!)">
+        <ng-icon [name]="grupoSeleccionado()?.activo ? 'lucideEye' : 'lucideEyeOff'" />
+         {{ grupoSeleccionado()?.activo ? 'Activar' : 'Desactivar' }}
+      </button>
+    </hlm-dropdown-menu-group>
+    <!-- <hlm-dropdown-menu-separator />
+    <hlm-dropdown-menu-group>
+      <button hlmDropdownMenuItem variant="destructive" class="botones-opciones-tabla" (click)="eliminar()">
+        <ng-icon name="lucideTrash" />
+        Delete
+      </button>
+    </hlm-dropdown-menu-group> -->
+  </hlm-dropdown-menu>
+</ng-template>
+
+
+ 
+
+ 

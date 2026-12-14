@@ -14,3 +14,22 @@
     box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
 }
 
+
+/* Generales */
+.contenedor{
+    width: 100%;
+    min-height: 100vh;
+    padding: 60px 50px;
+}
+
+.contenedor-admin{
+    width: 100%;
+    min-height: 100vh;
+    padding: 10px 50px;
+}
+
+
+/* Párrafos */
+p{
+    text-align: justify;
+}

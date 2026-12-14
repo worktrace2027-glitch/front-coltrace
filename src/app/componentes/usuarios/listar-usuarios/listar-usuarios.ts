@@ -9,6 +9,7 @@ import { NzTableModule } from 'ng-zorro-antd/table';
 import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
 import { HlmMenubarImports } from '@spartan-ng/helm/menubar';
 import { NgIcon, provideIcons   } from '@ng-icons/core';
+import { RouterLink } from '@angular/router';
 
 
 interface Usuario {
@@ -21,7 +22,7 @@ interface Usuario {
 @Component({
   selector: 'app-listar-usuarios',
   imports: [FormsModule, NzTableModule, NzDropDownModule, NzInputModule, NzButtonModule, NzIconModule, HlmAccordionImports,
-    HlmMenubarImports, HlmDropdownMenuImports, NgIcon
+    HlmMenubarImports, HlmDropdownMenuImports, NgIcon, RouterLink
   ],
   templateUrl: './listar-usuarios.html',
 })

@@ -22,6 +22,7 @@ body { font-family: 'Inter', system-ui, sans-serif; }
       0%,100% { transform: translate(0,0) rotate(0deg); }
       50%     { transform: translate(14px,-18px) rotate(8deg); }
     }
+    
 
     /* Glassmorphism: tarjeta translúcida con desenfoque */
     .glass {

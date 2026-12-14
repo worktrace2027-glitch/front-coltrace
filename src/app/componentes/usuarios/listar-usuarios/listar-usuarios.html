@@ -4,7 +4,7 @@
       <h2>Usuarios</h2>
       <p>Administra el acceso a la plataforma</p>
     </div>
-    <button class="btn-aceptar" routerLink="/admin/usuarios/crear">
+    <button class="btn-aceptar" routerLink="/admin/usuarios/crear-editar-usuario">
        Nuevo usuario
     </button>
   </div>
@@ -59,26 +59,26 @@
 </nz-dropdown-menu>
 
 <ng-template #more >
-			<hlm-dropdown-menu sideOffset="2" class="html-opciones-tabla">
-				<hlm-dropdown-menu-group>
-					<button hlmDropdownMenuItem class="botones-opciones-tabla">
-						<ng-icon name="lucideSettings" />
-						Settings
-					</button>
-					<button hlmDropdownMenuItem class="botones-opciones-tabla">
-						<ng-icon name="lucideHelpCircle" />
-						Help
-					</button>
-				</hlm-dropdown-menu-group>
-				<hlm-dropdown-menu-separator />
-				<hlm-dropdown-menu-group>
-					<button hlmDropdownMenuItem variant="destructive" class="botones-opciones-tabla" (click)="eliminar()">
-						<ng-icon name="lucideTrash" />
-						Delete
-					</button>
-				</hlm-dropdown-menu-group>
-			</hlm-dropdown-menu>
-		</ng-template>
+  <hlm-dropdown-menu sideOffset="2" class="html-opciones-tabla">
+    <hlm-dropdown-menu-group>
+      <button hlmDropdownMenuItem class="botones-opciones-tabla">
+        <ng-icon name="lucideSettings" />
+        Settings
+      </button>
+      <button hlmDropdownMenuItem class="botones-opciones-tabla">
+        <ng-icon name="lucideHelpCircle" />
+        Help
+      </button>
+    </hlm-dropdown-menu-group>
+    <hlm-dropdown-menu-separator />
+    <hlm-dropdown-menu-group>
+      <button hlmDropdownMenuItem variant="destructive" class="botones-opciones-tabla" (click)="eliminar()">
+        <ng-icon name="lucideTrash" />
+        Delete
+      </button>
+    </hlm-dropdown-menu-group>
+  </hlm-dropdown-menu>
+</ng-template>
 
 
  

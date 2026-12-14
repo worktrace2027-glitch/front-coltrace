@@ -1,1 +1,80 @@
-<p>crear-editar-usuario works!</p>
+<div class="contenedor">
+    <form class="space-y-5" autocomplete="off" [formGroup]="formulario">
+        <!-- Correo -->
+        <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Ingresa el NIT</label>
+            <div class="relative">
+                <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>
+                    <path d="M16 9h2a2 2 0 0 1 2 2v10"/>
+                    <path d="M3 21h18"/>
+                    <path d="M8 7h4M8 11h4M8 15h4"/>
+                </svg>
+                <input formControlName="nit" type="text" class="field" placeholder="NIT de la empresa a la que desea ingresar" />
+            </div>
+            @if (Svalidacion.error(formulario.controls.nit, 'El NIT'); as mensaje) {
+                <p class="mt-1 text-xs text-red-900">{{ mensaje }}</p>
+            }
+        </div>
+
+        <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Correo electrónico</label>
+            <div class="relative">
+                <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <input formControlName="email" type="email" class="field" placeholder="tu@empresa.com" />
+            </div>
+            @if (Svalidacion.error(formulario.controls.email, 'El email'); as mensaje) {
+                <p class="mt-1 text-xs text-red-800">{{ mensaje }}</p>
+            }
+        </div>
+
+        <!-- Contraseña -->
+        <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Contraseña</label>
+            <div class="relative">
+                <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg>
+                <input formControlName="password" type="password" class="field pr-12" placeholder="••••••••" autocomplete="current-password" required />
+                <button type="button" id="togglePwd" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:text-brand-500" aria-label="Mostrar u ocultar contraseña">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+            </div>
+            @if (Svalidacion.error(formulario.controls.password, 'La contraseña '); as mensaje) {
+                <p class="mt-1 text-xs text-red-900">{{ mensaje }}</p>
+            }
+        </div>                                  
+
+        <div class="flex items-center justify-between text-sm">
+            <label class="flex cursor-pointer items-center gap-2 text-slate-600">
+                <input type="checkbox" class="h-4 w-4 rounded border-slate-300 accent-brand-500" /> Recordarme
+            </label>
+            <a class="font-medium text-brand-600 transition hover:text-brand-500">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <p id="msg" class="hidden rounded-xl bg-red-50 px-4 py-2.5 text-sm text-red-600"></p>
+
+        <div class="mt-6 border-t border-slate-200/70 pt-4">
+            <p class="flex items-start gap-2 text-xs leading-relaxed text-slate-600">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3 4 6v6c0 4.5 3.2 8.2 8 9 4.8-.8 8-4.5 8-9V6l-8-3Z" stroke-linejoin="round"/>
+                <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Protegemos tus datos personales conforme a la Ley 1581 de 2012 y demás normas colombianas.
+            </p>
+
+            <details class="group mt-2 text-xs text-slate-600">
+                <summary class="cursor-pointer list-none font-semibold text-brand-600 hover:text-brand-500 [&::-webkit-details-marker]:hidden">
+                    <span class="group-open:hidden">Ver más</span>
+                    <span class="hidden group-open:inline">Ver menos</span>
+                </summary>
+                <p class="mt-2 leading-relaxed" >
+                    En ColTrace nos comprometemos a proteger tus datos personales y a tratarlos con total transparencia, seguridad y confidencialidad, de conformidad con la Constitución Política de Colombia (artículo 15), la Ley Estatutaria 1581 de 2012, el Decreto 1377 de 2013 y demás normas colombianas que regulan la protección de datos personales. Asimismo, tomamos como referencia estándares y buenas prácticas internacionales en seguridad de la información y privacidad, como el GDPR de la Unión Europea y la norma ISO/IEC 27001. Solo recopilamos la información necesaria para prestarte el servicio, no la compartimos con terceros sin tu autorización, salvo obligación legal, y puedes ejercer en cualquier momento tus derechos de conocer, actualizar, rectificar y suprimir tus datos, así como revocar la autorización otorgada. Consulta nuestra
+                    <a class="font-semibold text-brand-600 hover:text-brand-500">Política de Tratamiento de Datos Personales</a>.
+                </p>
+            </details>
+        </div>
+    </form>
+
+    <div class="contiene-botones">
+        <button (click)="aceptar()" class="btn-aceptar w-full rounded-xl font-semibold text-white">Ingresar</button>
+    </div>
+</div>

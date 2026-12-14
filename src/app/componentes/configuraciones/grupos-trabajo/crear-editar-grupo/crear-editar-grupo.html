@@ -1,0 +1,43 @@
+<div class="contiene-form">
+  <section class="tarjeta" aria-labelledby="titulo-grupo">
+
+    <header class="tarjeta-cabecera">
+      <div class="cabecera-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.900 1.9 6.500 5.500" />
+          <path d="M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.800c2 .7 3.200 2.500 3.500 5.200" />
+        </svg>
+      </div>
+      <div>
+        <h2 id="titulo-grupo">{{ titulo }} Grupo de trabajo</h2>
+        <p>Organiza a los usuarios de tu empresa en equipos.</p>
+      </div>
+    </header>
+
+    <form class="tarjeta-cuerpo" autocomplete="off" [formGroup]="formulario" (ngSubmit)="aceptar()">
+      <div class="campo">
+        <label for="grupo">Nombre del grupo</label>
+        <input id="grupo" formControlName="grupo" type="text" class="input"
+               placeholder="Ej. Desarrollo, Calidad, Soporte" aria-describedby="ayuda-grupo" />
+
+        @if (Svalidacion.error(formulario.controls.grupo, 'El grupo de trabajo'); as mensaje) {
+          <p class="mensaje-error" role="alert">{{ mensaje }}</p>
+        }
+        <p id="ayuda-grupo" class="ayuda">Usa un nombre corto que tu equipo reconozca fácilmente.</p>
+      </div>
+
+      <div class="nota">
+        Un usuario puede pertenecer a varios grupos de trabajo.
+      </div>
+
+      <div class="contiene-botones">
+        
+        <button type="submit" class="btn-aceptar">Aceptar</button>
+        <button type="button" class="btn-cancelar" routerLink="/admin/grupos-trabajo/listar-grupos-trabajo">Cancelar</button>
+      </div>
+    </form>
+
+  </section>
+</div>
